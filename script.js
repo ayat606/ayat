@@ -19,6 +19,88 @@ window.addEventListener('scroll', () => {
     }
 });
 
+// Search Functionality
+const searchInput = document.getElementById('site-search');
+const resultsDropdown = document.getElementById('search-results');
+const searchableElements = document.querySelectorAll('.searchable');
+
+searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    resultsDropdown.innerHTML = '';
+    
+    if (query.length < 2) {
+        resultsDropdown.style.display = 'none';
+        return;
+    }
+
+    const matches = [];
+    searchableElements.forEach(el => {
+        const searchData = el.getAttribute('data-search').toLowerCase();
+        const title = el.querySelector('h3, h4').innerText;
+        
+        if (searchData.includes(query) || title.toLowerCase().includes(query)) {
+            matches.push({
+                title: title,
+                type: el.closest('section').id,
+                element: el
+            });
+        }
+    });
+
+    if (matches.length > 0) {
+        matches.forEach(match => {
+            const item = document.createElement('div');
+            item.className = 'search-result-item';
+            item.innerHTML = `
+                <strong>${match.title}</strong>
+                <span>Раздел: ${getSectionName(match.type)}</span>
+            `;
+            item.addEventListener('click', () => {
+                scrollToElement(match.element);
+                resultsDropdown.style.display = 'none';
+                searchInput.value = '';
+            });
+            resultsDropdown.appendChild(item);
+        });
+        resultsDropdown.style.display = 'block';
+    } else {
+        resultsDropdown.style.display = 'none';
+    }
+});
+
+// Close search dropdown on click outside
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-container')) {
+        resultsDropdown.style.display = 'none';
+    }
+});
+
+function getSectionName(id) {
+    const names = {
+        'projects': 'Проекты',
+        'certs': 'Сертификаты',
+        'experience': 'Опыт работы'
+    };
+    return names[id] || id;
+}
+
+function scrollToElement(el) {
+    const headerOffset = 100;
+    const elementPosition = el.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+    window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+    });
+    
+    // Highlight effect
+    el.style.boxShadow = '0 0 20px #38bdf8';
+    setTimeout(() => {
+        el.style.boxShadow = '';
+    }, 2000);
+}
+
 // Reveal elements on scroll
 function reveal() {
     const reveals = document.querySelectorAll('.reveal');
@@ -55,7 +137,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Glitch effect randomization (simple)
+// Glitch effect randomization
 const glitchTitle = document.querySelector('.glitch');
 if (glitchTitle) {
     setInterval(() => {
