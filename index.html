@@ -3,71 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портфолио Дизайнера</title>
+    <title>Designer | Digital Art & Strategy</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="blob" style="top: 10%; left: -10%;"></div>
+    <div class="blob" style="bottom: 10%; right: -10%; animation-delay: -5s;"></div>
+
     <header>
         <nav>
-            <div class="logo">DESIGN<span>ER</span></div>
+            <div class="logo">CREATIVE.</div>
             <ul class="nav-links">
-                <li><a href="#home">Главная</a></li>
-                <li><a href="#works">Работы</a></li>
-                <li><a href="#certs">Сертификаты</a></li>
-                <li><a href="#reviews">Отзывы</a></li>
-                <li><a href="#contact">Контакты</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#works">Portfolio</a></li>
+                <li><a href="#certs">Certs</a></li>
+                <li><a href="#reviews">Clients</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="burger">
                 <div class="line1"></div>
                 <div class="line2"></div>
-                <div class="line3"></div>
             </div>
         </nav>
     </header>
 
     <section id="home" class="hero">
-        <div class="hero-content" data-aos="fade-up">
-            <h1>Создаю цифровые шедевры</h1>
-            <p>Профессиональный веб-дизайнер с фокусом на результат и эстетику.</p>
-            <a href="#works" class="btn">Посмотреть работы</a>
-        </div>
-        <div class="hero-image" data-aos="zoom-in">
-            <img src="images/hero.jpg" alt="Designer Workspace">
+        <div class="hero-content" data-aos="zoom-out-up">
+            <h1>CRAFTING<br>DIGITAL<br>EXPERIENCES</h1>
+            <p>High-end UI/UX Designer specialized in building unique brand identities and interactive digital products.</p>
+            <a href="#works" class="btn">Explore Work</a>
         </div>
     </section>
 
     <section id="works" class="container">
-        <h2 class="section-title" data-aos="fade-down">Мои работы</h2>
+        <h2 class="section-title" data-aos="fade-up">Selected Projects</h2>
         <div class="grid">
-            <div class="card" data-aos="flip-left">
+            <div class="card" data-aos="fade-up">
                 <img src="images/work_1.jpg" alt="Work 1">
                 <div class="card-info">
-                    <h3>E-commerce проект</h3>
-                    <p>Дизайн современного интернет-магазина.</p>
+                    <h3>01. E-commerce Evolution</h3>
+                    <p>Building the future of digital shopping with seamless UX.</p>
                 </div>
             </div>
-            <div class="card" data-aos="flip-left" data-aos-delay="100">
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
                 <img src="images/work_2.jpg" alt="Work 2">
                 <div class="card-info">
-                    <h3>Корпоративный сайт</h3>
-                    <p>Минималистичный дизайн для IT компании.</p>
+                    <h3>02. Brand Identity</h3>
+                    <p>Minimalist approach for a high-tech startup ecosystem.</p>
                 </div>
             </div>
-            <div class="card" data-aos="flip-left" data-aos-delay="200">
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
                 <img src="images/work_3.jpg" alt="Work 3">
                 <div class="card-info">
-                    <h3>Мобильное приложение</h3>
-                    <p>Интерфейс для фитнес-трекера.</p>
+                    <h3>03. Mobile Interface</h3>
+                    <p>Optimized performance for modern fitness applications.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <section id="certs" class="container bg-light">
-        <h2 class="section-title" data-aos="fade-down">Сертификаты</h2>
-        <div class="grid">
+        <h2 class="section-title" data-aos="fade-up">Expertise</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
             <div class="cert-item" data-aos="zoom-in">
                 <img src="images/cert_1.jpg" alt="Certificate 1">
             </div>
@@ -78,38 +78,32 @@
     </section>
 
     <section id="reviews" class="container">
-        <h2 class="section-title" data-aos="fade-down">Отзывы клиентов</h2>
+        <h2 class="section-title" data-aos="fade-up">Testimonials</h2>
         <div class="grid">
-            <div class="review-card" data-aos="fade-right">
+            <div class="review-card" data-aos="fade-up">
                 <img src="images/client_1.jpg" alt="Client 1">
-                <p>"Потрясающая работа! Дизайн превзошел все мои ожидания. Рекомендую!"</p>
-                <h4>Алексей Иванов</h4>
-                <span>CEO, TechFlow</span>
+                <p>"The attention to detail and ability to translate our vision into a functional masterpiece was truly exceptional."</p>
+                <h4>Alex Volkov</h4>
+                <span style="color: var(--accent-color)">CEO, TechFlow</span>
             </div>
             <div class="review-card" data-aos="fade-up" data-aos-delay="100">
                 <img src="images/client_2.jpg" alt="Client 2">
-                <p>"Очень внимательный подход к деталям и соблюдение всех сроков."</p>
-                <h4>Марина Петрова</h4>
-                <span>Маркетолог, StyleBox</span>
-            </div>
-            <div class="review-card" data-aos="fade-left" data-aos-delay="200">
-                <img src="images/client_3.jpg" alt="Client 3">
-                <p>"Дизайн, который действительно работает и привлекает клиентов."</p>
-                <h4>Игорь Сидоров</h4>
-                <span>Владелец, FoodExpress</span>
+                <p>"A game-changer for our brand. The results spoke for themselves within weeks of the new launch."</p>
+                <h4>Maria P.</h4>
+                <span style="color: var(--accent-color)">Marketing Lead</span>
             </div>
         </div>
     </section>
 
     <footer id="contact">
         <div class="container footer-content">
-            <h3>Свяжитесь со мной</h3>
+            <h2 class="section-title" style="margin-bottom: 2rem;">Let's talk</h2>
             <div class="socials">
-                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-telegram-plane"></i></a>
                 <a href="#"><i class="fab fa-behance"></i></a>
                 <a href="#"><i class="fab fa-dribbble"></i></a>
             </div>
-            <p>&copy; 2026 Designer Portfolio. Все права защищены.</p>
+            <p style="color: var(--text-dim); margin-top: 3rem;">&copy; 2026 Digital Artisan. Handcrafted with passion.</p>
         </div>
     </footer>
 

@@ -1,33 +1,42 @@
-// Initialize AOS (Animate on Scroll)
+// Initialize AOS with more subtle animations
 AOS.init({
-    duration: 1000,
-    once: true
+    duration: 1200,
+    once: true,
+    offset: 100
 });
 
-// Smooth scroll for navigation links
+// Smooth scroll with custom easing
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
-
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-
-        if (targetElement) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
             window.scrollTo({
-                top: targetElement.offsetTop - 80,
+                top: target.offsetTop - 80,
                 behavior: 'smooth'
             });
         }
     });
 });
 
-// Mobile menu toggle (simple version)
-const burger = document.querySelector('.burger');
-const nav = document.querySelector('.nav-links');
+// Mouse glow effect
+document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth) * 100;
+    const y = (e.clientY / window.innerHeight) * 100;
+    document.body.style.setProperty('--mouse-x', `${x}%`);
+    document.body.style.setProperty('--mouse-y', `${y}%`);
+});
 
-if (burger) {
-    burger.addEventListener('click', () => {
-        nav.classList.toggle('nav-active');
-        burger.classList.toggle('toggle');
+// Parallax effect for cards
+document.addEventListener('mousemove', (e) => {
+    const cards = document.querySelectorAll('.card');
+    const mouseX = e.clientX / window.innerWidth - 0.5;
+    const mouseY = e.clientY / window.innerHeight - 0.5;
+
+    cards.forEach(card => {
+        const speed = 20;
+        const x = mouseX * speed;
+        const y = mouseY * speed;
+        card.style.transform = `translateY(-12px) rotateX(${y}deg) rotateY(${x}deg)`;
     });
-}
+});
